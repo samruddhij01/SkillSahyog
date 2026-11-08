@@ -1,0 +1,408 @@
+@layer base {
+  :root {
+    --color-parchment: #f3e8d2;
+    --color-aged-paper: #e2d3ad;
+    --color-aged-darker: #d5c49b;
+    --color-ink: #3b2b20;
+    --color-ink-muted: #5a4537;
+    --color-ink-faint: #786252;
+    --color-wax-red: #8b3a2f;
+    --color-wax-dark: #6f261d;
+    --color-gold: #b8860b;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    color: var(--color-ink);
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+}
+
+/* Consistent Typography Scale */
+.font-heading {
+  font-family: 'Cinzel', serif;
+}
+
+.font-body {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.font-marathi {
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+}
+
+/* Animations */
+/* 1. Page load content animation (translateY 15px -> 0, opacity 0 -> 1) */
+@keyframes pageSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: pageSlideUp 0.3s ease-out forwards;
+}
+
+/* Stagger helper for list items (100ms apart) */
+.stagger-1 { animation: pageSlideUp 0.3s ease-out 0.1s both; }
+.stagger-2 { animation: pageSlideUp 0.3s ease-out 0.2s both; }
+.stagger-3 { animation: pageSlideUp 0.3s ease-out 0.3s both; }
+.stagger-4 { animation: pageSlideUp 0.3s ease-out 0.4s both; }
+.stagger-5 { animation: pageSlideUp 0.3s ease-out 0.5s both; }
+
+/* 2. Navbar links: Underline grows from center on hover */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  padding: 6px 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-wax-red);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: var(--color-wax-red);
+}
+
+/* 3. Buttons: Scale to 1.05x and darken on hover, 0.2s ease transition */
+.btn-primary {
+  background-color: var(--color-wax-red);
+  color: #f3e8d2;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #6f261d;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  background-color: var(--color-wax-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05);
+  background-color: rgba(59, 43, 32, 0.08);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* 4. Cards and list rows: Lift slightly with soft shadow on hover (translateY -4px) */
+.card-clean {
+  background-color: var(--color-aged-paper);
+  border: 1px solid var(--color-aged-darker);
+  border-radius: 4px;
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-clean:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(59, 43, 32, 0.12);
+}
+
+/* Tagline Looping Cross-Fade (Home Page): 3 lines, 12s loop, ~4s each */
+@keyframes taglineFadeEnglish {
+  0%      { opacity: 0; }
+  3%      { opacity: 1; }
+  30%     { opacity: 1; }
+  33.33%  { opacity: 0; }
+  100%    { opacity: 0; }
+}
+
+@keyframes taglineFadeMarathi {
+  0%, 33.33% { opacity: 0; }
+  36.33%     { opacity: 1; }
+  63.33%     { opacity: 1; }
+  66.67%     { opacity: 0; }
+  100%       { opacity: 0; }
+}
+
+@keyframes taglineFadeMeaning {
+  0%, 66.67% { opacity: 0; }
+  69.67%     { opacity: 1; }
+  96.67%     { opacity: 1; }
+  100%       { opacity: 0; }
+}
+
+.tagline-loop-english {
+  animation: taglineFadeEnglish 12s ease-in-out infinite;
+}
+
+.tagline-loop-marathi {
+  animation: taglineFadeMarathi 12s ease-in-out infinite;
+}
+
+.tagline-loop-meaning {
+  animation: taglineFadeMeaning 12s ease-in-out infinite;
+}
+
+/* 5. Shivkalin Mudra Coin Rating animations */
+@keyframes mintStamp {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes coinTiltShine {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.08);
+    filter: brightness(1.22) drop-shadow(0 1px 3px rgba(184, 134, 11, 0.4));
+  }
+}
+
+.coin-stamp {
+  display: inline-block;
+  animation: mintStamp 0.35s ease-out both;
+}
+
+.coin-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transform-origin: center center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.coin-rating-group:hover .coin-icon-wrapper,
+.coin-icon-wrapper:hover {
+  animation: coinTiltShine 0.55s ease-in-out infinite;
+}
+
+.coin-rating-group:hover .coin-icon-wrapper:nth-child(1) { animation-delay: 0ms; }
+.coin-rating-group:hover .coin-icon-wrapper:nth-child(2) { animation-delay: 75ms; }
+.coin-rating-group:hover .coin-icon-wrapper:nth-child(3) { animation-delay: 150ms; }
+.coin-rating-group:hover .coin-icon-wrapper:nth-child(4) { animation-delay: 225ms; }
+.coin-rating-group:hover .coin-icon-wrapper:nth-child(5) { animation-delay: 300ms; }
+
+/* Form Inputs (manually-rendered fields using class="form-input") */
+.form-input {
+  background-color: #f8efe0;
+  border: 1px solid var(--color-aged-darker);
+  color: var(--color-ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-wax-red);
+  background-color: #ffffff;
+}
+
+/* Auto-style Django's {{ form.as_p }} rendered forms site-wide */
+form p {
+  margin-bottom: 16px;
+}
+
+form label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="email"],
+form input[type="password"],
+form textarea,
+form select {
+  background-color: #f8efe0;
+  border: 1px solid var(--color-aged-darker);
+  color: var(--color-ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form textarea:focus,
+form select:focus {
+  outline: none;
+  border-color: var(--color-wax-red);
+  background-color: #ffffff;
+}
+
+/* Clean status tags */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.status-pending {
+  color: var(--color-gold);
+  background-color: rgba(184, 134, 11, 0.1);
+}
+
+.status-accepted, .status-completed {
+  color: #245e48;
+  background-color: rgba(36, 94, 72, 0.1);
+}
+
+.status-rejected, .status-cancelled {
+  color: var(--color-wax-red);
+  background-color: rgba(139, 58, 47, 0.1);
+}
+
+.status-progress {
+  color: var(--color-ink);
+  background-color: rgba(59, 43, 32, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-parchment);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-aged-darker);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #caa776;
+}
+
+/* Coin picker (Leave Review form) */
+.coin-picker {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.coin-picker label {
+  cursor: pointer;
+  border-radius: 9999px;
+  transition: transform 0.15s ease;
+}
+
+.coin-picker label:hover {
+  transform: scale(1.12);
+}
+
+.coin-picker .coin-on  { display: none; }
+.coin-picker .coin-off { display: inline-block; }
+
+.coin-picker input:checked ~ label .coin-on,
+.coin-picker label:hover .coin-on,
+.coin-picker label:hover ~ label .coin-on {
+  display: inline-block;
+}
+
+.coin-picker input:checked ~ label .coin-off,
+.coin-picker label:hover .coin-off,
+.coin-picker label:hover ~ label .coin-off {
+  display: none;
+}
+
+.coin-picker input:focus-visible + label {
+  outline: 2px solid #b8860b;
+  outline-offset: 2px;
+}

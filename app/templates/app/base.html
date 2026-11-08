@@ -1,0 +1,136 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}SkillSahyog{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}?v=53">
+</head>
+<body class="min-h-screen flex flex-col bg-[#f3e8d2] text-[#3b2b20]">
+
+    <header class="sticky top-0 z-40 bg-[#e2d3ad] border-b border-[#d5c49b]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+
+                <a href="{% url 'app:home' %}" class="font-heading font-bold text-xl text-[#3b2b20] tracking-wide shrink-0 hover:text-[#8b3a2f] transition-colors">
+                    SkillSahyog
+                </a>
+
+                <nav class="hidden xl:flex items-center space-x-5 overflow-x-auto">
+                    {% url 'app:home' as url_home %}
+                    {% url 'app:skill_list' as url_skills %}
+                    {% url 'app:my_offers' as url_offers %}
+                    {% url 'app:my_wants' as url_wants %}
+                    {% url 'app:send_trade_request' as url_send %}
+                    {% url 'app:my_trade_requests' as url_requests %}
+                    {% url 'app:find_matches' as url_matches %}
+                    {% url 'app:find_circles' as url_circles %}
+                    {% url 'app:my_trades' as url_trades %}
+                    {% url 'app:my_reviews' as url_reviews %}
+                    {% url 'app:notifications' as url_notifications %}
+
+                    <a href="{{ url_home }}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+                    <a href="{{ url_skills }}" class="nav-link {% if request.resolver_match.url_name == 'skill_list' %}active{% endif %}">Browse Skills</a>
+                    <a href="{{ url_offers }}" class="nav-link {% if request.resolver_match.url_name == 'my_offers' %}active{% endif %}">My Offers</a>
+                    <a href="{{ url_wants }}" class="nav-link {% if request.resolver_match.url_name == 'my_wants' %}active{% endif %}">My Wants</a>
+                    <a href="{{ url_send }}" class="nav-link {% if request.resolver_match.url_name == 'send_trade_request' %}active{% endif %}">Send Trade Request</a>
+                    <a href="{{ url_requests }}" class="nav-link {% if request.resolver_match.url_name == 'my_trade_requests' %}active{% endif %}">My Trade Requests</a>
+                    <a href="{{ url_matches }}" class="nav-link {% if request.resolver_match.url_name == 'find_matches' %}active{% endif %}">Find Matches</a>
+                    <a href="{{ url_circles }}" class="nav-link {% if request.resolver_match.url_name == 'find_circles' %}active{% endif %}">Find Circles</a>
+                    <a href="{{ url_trades }}" class="nav-link {% if request.resolver_match.url_name == 'my_trades' %}active{% endif %}">My Trades</a>
+                    <a href="{{ url_reviews }}" class="nav-link {% if request.resolver_match.url_name == 'my_reviews' %}active{% endif %}">My Reviews</a>
+                    <a href="{{ url_notifications }}" class="nav-link {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}">
+                        Notifications
+                        {% if unread_notifications_count > 0 %}
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#8b3a2f] ml-1.5 align-middle"></span>
+                        {% endif %}
+                    </a>
+                </nav>
+
+                <div class="hidden sm:flex items-center gap-4 shrink-0">
+                    {% if user.is_authenticated %}
+                        <span class="font-heading font-semibold text-xs text-[#3b2b20]">{{ user.username }}</span>
+                        <form method="post" action="{% url 'app:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-secondary text-xs py-1 px-3">Logout</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'app:login' %}" class="btn-primary text-xs py-1 px-3">Login</a>
+                        <a href="{% url 'app:signup' %}" class="btn-secondary text-xs py-1 px-3">Signup</a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile menu toggle (checkbox hack, no JS needed) -->
+                <label for="mobile-menu-toggle" class="flex items-center gap-2 xl:hidden p-2 text-[#3b2b20] cursor-pointer">
+                    ☰
+                </label>
+            </div>
+        </div>
+
+        <input type="checkbox" id="mobile-menu-toggle" class="hidden peer" />
+        <div class="hidden peer-checked:block xl:hidden bg-[#e2d3ad] border-t border-[#d5c49b] px-4 py-4 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 pb-3 border-b border-[#d5c49b]">
+                <a href="{% url 'app:home' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'home' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">Home</a>
+                <a href="{% url 'app:skill_list' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'skill_list' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">Browse Skills</a>
+                <a href="{% url 'app:my_offers' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'my_offers' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">My Offers</a>
+                <a href="{% url 'app:my_wants' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'my_wants' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">My Wants</a>
+                <a href="{% url 'app:send_trade_request' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'send_trade_request' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">Send Trade Request</a>
+                <a href="{% url 'app:my_trade_requests' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'my_trade_requests' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">My Trade Requests</a>
+                <a href="{% url 'app:find_matches' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'find_matches' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">Find Matches</a>
+                <a href="{% url 'app:find_circles' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'find_circles' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">Find Circles</a>
+                <a href="{% url 'app:my_trades' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'my_trades' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">My Trades</a>
+                <a href="{% url 'app:my_reviews' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'my_reviews' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">My Reviews</a>
+               <a href="{% url 'app:notifications' %}" class="font-heading text-sm py-2 px-3 rounded {% if request.resolver_match.url_name == 'notifications' %}bg-[#8b3a2f] text-[#f3e8d2]{% endif %}">
+    Notifications
+    {% if unread_notifications_count > 0 %}
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#8b3a2f] ml-1.5 align-middle"></span>
+        <span class="ml-1">({{ unread_notifications_count }})</span>
+    {% endif %}
+</a>
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+                {% if user.is_authenticated %}
+                    <span class="font-heading text-xs text-[#3b2b20] font-semibold">{{ user.username }}</span>
+                    <form method="post" action="{% url 'app:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-secondary text-xs py-1 px-3">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="btn-primary text-xs py-1 px-3">Login</a>
+                    <a href="{% url 'app:signup' %}" class="btn-secondary text-xs py-1 px-3">Signup</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {% if messages %}
+            <div class="space-y-2 mb-6">
+                {% for message in messages %}
+                    <div class="card-clean text-sm">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-[#d5c49b] bg-[#e2d3ad] py-6 px-4 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body text-[#5a4537]">
+            <div>SkillSahyog — Skill-Barter Marketplace</div>
+            <div class="flex items-center gap-4 font-heading">
+                <a href="{% url 'app:home' %}" class="hover:text-[#8b3a2f]">Home</a>
+                <a href="{% url 'app:skill_list' %}" class="hover:text-[#8b3a2f]">Browse Skills</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

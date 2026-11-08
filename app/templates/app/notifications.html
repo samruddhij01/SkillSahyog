@@ -1,0 +1,54 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
+
+    <div>
+        <h2 class="text-2xl sm:text-3xl">Notifications</h2>
+        <p class="text-[#5a4537] mt-1">
+            Updates about your trade requests, trades and reviews.
+        </p>
+    </div>
+
+        {% for n in notifications %}
+        {% if n.link %}
+            <a href="{{ n.link }}" class="card-clean flex flex-wrap items-start justify-between gap-3 no-underline
+                        {% if not n.is_read %}border-l-4 border-l-[#8b3a2f]{% endif %}">
+                <div class="space-y-1">
+                    <p class="{% if not n.is_read %}font-semibold text-[#3b2b20]{% else %}text-[#3b2b20]{% endif %}">
+                        {{ n.message }}
+                    </p>
+                    <p class="text-sm text-[#5a4537]">
+                        {{ n.created_at|date:"M d, Y" }} · {{ n.created_at|time:"g:i A" }}
+                    </p>
+                </div>
+                {% if not n.is_read %}
+                    <span class="status-tag status-pending">New</span>
+                {% endif %}
+            </a>
+        {% else %}
+            <div class="card-clean flex flex-wrap items-start justify-between gap-3
+                        {% if not n.is_read %}border-l-4 border-l-[#8b3a2f]{% endif %}">
+                <div class="space-y-1">
+                    <p class="{% if not n.is_read %}font-semibold text-[#3b2b20]{% endif %}">
+                        {{ n.message }}
+                    </p>
+                    <p class="text-sm text-[#5a4537]">
+                        {{ n.created_at|date:"M d, Y" }} · {{ n.created_at|time:"g:i A" }}
+                    </p>
+                </div>
+                {% if not n.is_read %}
+                    <span class="status-tag status-pending">New</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% empty %}
+    
+        <div class="card-clean text-center space-y-3">
+            <p>No notifications yet.</p>
+            <p class="text-sm text-[#5a4537]">You'll see updates here when someone sends a request, accepts it, completes a trade or reviews you.</p>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

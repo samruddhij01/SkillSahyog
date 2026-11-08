@@ -1,0 +1,45 @@
+{% if filled %}
+<svg viewBox="0 0 24 24" class="{{ size_class|default:'w-6 h-6' }} inline-block shrink-0 select-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="mudraGold-{{ uid_prefix }}-{{ counter }}" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#d4a340" />
+      <stop offset="45%" stop-color="#b8860b" />
+      <stop offset="85%" stop-color="#966a07" />
+      <stop offset="100%" stop-color="#7a5304" />
+    </radialGradient>
+  </defs>
+  <path d="M 12 1.7 C 16.8 1.6 20.8 4.6 22.1 9.2 C 22.7 11.3 22.4 13.7 21.8 15.8 C 20.7 19.3 17.5 22.1 13.8 22.3 C 10.4 22.5 7.1 21.3 4.6 18.9 C 2.1 16.4 1.4 12.8 2.1 9.4 C 3 5.4 7.2 1.9 12 1.7 Z" fill="url(#mudraGold-{{ uid_prefix }}-{{ counter }})" stroke="#5a3d08" stroke-width="0.8" stroke-linejoin="round" />
+  <circle cx="12" cy="12" r="8.8" fill="none" stroke="#422c06" stroke-width="0.6" stroke-dasharray="1.2 1.4" opacity="0.75" />
+  <circle cx="12" cy="12" r="7.5" fill="none" stroke="#e5be6b" stroke-width="0.4" opacity="0.6" />
+  <g fill="none" stroke="#2c1a02" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 8.2 6.6 L 15.8 6.6" />
+    <path d="M 9.4 6.6 C 8.6 7.4 8.7 8.5 9.6 8.9 C 10.5 9.3 11.2 8.7 11.2 7.8 L 11.2 10.1" />
+    <path d="M 13.8 6.6 L 13.8 10.1" />
+    <path d="M 13.8 6.6 C 14.5 4.9 11.8 4.8 10.2 5.5" />
+    <path d="M 7.8 12.2 L 16.2 12.2" />
+    <path d="M 9.5 12.2 C 8.8 13.1 9 14.2 10.1 14.4 L 11.2 15.4" />
+    <path d="M 13.2 12.2 L 13.2 15.4" />
+    <path d="M 12 13.7 L 13.2 13.7" />
+    <path d="M 15 12.2 L 15 15.4" />
+    <path d="M 8.8 17.5 C 10.2 18.8 13.8 18.8 15.2 17.5" stroke-width="0.9" />
+    <circle cx="12" cy="17.2" r="0.6" fill="#2c1a02" stroke="none" />
+  </g>
+</svg>
+{% else %}
+<svg viewBox="0 0 24 24" class="{{ size_class|default:'w-6 h-6' }} inline-block shrink-0 select-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M 12 1.7 C 16.8 1.6 20.8 4.6 22.1 9.2 C 22.7 11.3 22.4 13.7 21.8 15.8 C 20.7 19.3 17.5 22.1 13.8 22.3 C 10.4 22.5 7.1 21.3 4.6 18.9 C 2.1 16.4 1.4 12.8 2.1 9.4 C 3 5.4 7.2 1.9 12 1.7 Z" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-linejoin="round" />
+  <circle cx="12" cy="12" r="8.8" fill="none" stroke="#a89f91" stroke-width="0.6" stroke-dasharray="1.2 1.6" opacity="0.6" />
+  <g fill="none" stroke="#9ca3af" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M 8.5 6.6 L 15.5 6.6" />
+    <path d="M 9.5 6.6 C 8.8 7.4 8.9 8.5 9.7 8.9 C 10.5 9.3 11.1 8.7 11.1 7.8 L 11.1 9.9" />
+    <path d="M 13.8 6.6 L 13.8 9.9" />
+    <path d="M 13.8 6.6 C 14.4 5.2 12.2 5 10.6 5.5" />
+    <path d="M 8.2 12.2 L 15.8 12.2" />
+    <path d="M 9.5 12.2 C 8.8 13.1 9 14.1 10 14.3 L 11.1 15.3" />
+    <path d="M 13.2 12.2 L 13.2 15.3" />
+    <path d="M 12 13.7 L 13.2 13.7" />
+    <path d="M 15 12.2 L 15 15.3" />
+    <path d="M 9 17.5 C 10.4 18.6 13.6 18.6 15 17.5" stroke-width="0.7" />
+  </g>
+</svg>
+{% endif %}

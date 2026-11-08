@@ -1,0 +1,30 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="space-y-8 animate-fade-in">
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h2 class="font-heading font-semibold text-2xl text-[#3b2b20]">Browse Skills</h2>
+            <p class="font-body text-sm text-[#5a4537] mt-1">All skills currently listed on SkillSahyog.</p>
+        </div>
+        <a href="{% url 'app:add_skill' %}" class="btn-primary">+ Add New Skill</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for skill in skills %}
+            <div class="card-clean">
+                <h3 class="font-heading font-semibold text-base text-[#3b2b20]">{{ skill.name }}</h3>
+                {% if skill.category %}
+                    <p class="font-body text-sm text-[#8b3a2f] mt-1">{{ skill.category.name }}</p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="card-clean text-center py-10 col-span-full">
+                <p class="font-body text-sm text-[#5a4537]">No skills added yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

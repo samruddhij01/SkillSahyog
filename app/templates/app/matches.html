@@ -1,0 +1,59 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
+
+    <div>
+        <h2 class="text-2xl sm:text-3xl">Find Matches</h2>
+        <p class="text-[#5a4537] mt-1">
+            People who offer a skill you want, and want a skill you offer.
+        </p>
+    </div>
+
+    {% for match in matches %}
+        <div class="card-clean space-y-3">
+            <div class="font-heading font-semibold text-lg text-[#8b3a2f]">
+                                {{ match.other_user.username }}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm text-[#5a4537]">They offer you:</span>
+                <span class="inline-block px-2 py-0.5 rounded border border-[#C8963E] bg-[#F2E3C6] text-[#4A2C1A] text-sm">
+                    {{ match.they_offer.name }}
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm text-[#5a4537]">You can give them:</span>
+                {% for skill in match.they_want %}
+                    <span class="inline-block px-2 py-0.5 rounded border border-[#C8963E] bg-[#F2E3C6] text-[#4A2C1A] text-sm">
+                        {{ skill.name }}
+                    </span>
+                {% endfor %}
+            </div>
+
+            <div class="pt-1">
+                {% if match.trade_status == "completed" %}
+                    <span class="status-tag status-completed">Trade completed</span>
+                    <a href="{% url 'app:my_trades' %}" class="btn-secondary ml-2">View Trade</a>
+                {% elif match.trade_status == "in_progress" %}
+                    <span class="status-tag status-progress">Trade in progress</span>
+                    <a href="{% url 'app:my_trades' %}" class="btn-secondary ml-2">View Trade</a>
+                {% else %}
+                    <a href="{% url 'app:send_trade_request' %}?to={{ match.other_user.id }}&offer={{ match.they_want.first.id }}&want={{ match.they_offer.id }}" class="btn-primary">Send Trade Request</a>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="card-clean text-center space-y-3">
+            <p>No matches found yet.</p>
+            <p class="text-sm text-[#5a4537]">Add more offers and wants to find a trade partner.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="{% url 'app:my_offers' %}" class="btn-secondary">My Offers</a>
+                <a href="{% url 'app:my_wants' %}" class="btn-secondary">My Wants</a>
+            </div>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

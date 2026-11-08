@@ -1,0 +1,23 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto space-y-6 animate-fade-in">
+
+    <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl">Login</h2>
+        <p class="text-[#5a4537] mt-1">Welcome back to SkillSahyog.</p>
+    </div>
+
+    <form method="post" class="bg-[#e2d3ad] border border-[#d5c49b] rounded p-6 space-y-2">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <p class="text-center text-sm text-[#5a4537]">
+        New here?
+        <a href="{% url 'app:signup' %}" class="font-semibold text-[#B5542F] hover:underline">Create an account</a>
+    </p>
+
+</div>
+{% endblock %}

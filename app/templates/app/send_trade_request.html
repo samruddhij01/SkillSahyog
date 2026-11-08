@@ -1,0 +1,22 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto space-y-6 animate-fade-in">
+
+    <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl">Send a Trade Request</h2>
+        <p class="text-[#5a4537] mt-1">Offer one of your skills in exchange for theirs.</p>
+    </div>
+
+    <form method="post" class="bg-[#e2d3ad] border border-[#d5c49b] rounded p-6 space-y-2
+                               [&_.errorlist]:text-sm [&_.errorlist]:text-[#B5542F] [&_.errorlist]:mb-2 [&_.errorlist]:list-none [&_.errorlist]:pl-0">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="flex flex-wrap gap-3 pt-1">
+            <button type="submit" class="btn-primary">Send Request</button>
+            <a href="{% url 'app:my_trade_requests' %}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

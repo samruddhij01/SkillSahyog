@@ -1,0 +1,12 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto card-clean animate-fade-in">
+    <h2 class="font-heading font-semibold text-xl text-[#3b2b20] mb-4">Add a New Skill</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary mt-2">Add Skill</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+<span class="coin-rating-group inline-flex items-center gap-1" role="img" aria-label="{{ rating }} of 5 coins rating">
+    {% for i in "12345" %}
+        <span class="coin-icon-wrapper coin-stamp" style="animation-delay: {% widthratio forloop.counter0 1 150 %}ms;">
+            {% if forloop.counter <= rating %}
+                {% include "app/includes/mudra_icon.html" with filled=True uid_prefix=uid_prefix counter=forloop.counter size_class=size_class %}
+            {% else %}
+                {% include "app/includes/mudra_icon.html" with filled=False uid_prefix=uid_prefix counter=forloop.counter size_class=size_class %}
+            {% endif %}
+        </span>
+    {% endfor %}
+</span>

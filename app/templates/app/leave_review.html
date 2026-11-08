@@ -1,0 +1,62 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="max-w-xl mx-auto space-y-6 animate-fade-in">
+
+    <div>
+        <h2 class="text-2xl sm:text-3xl">Leave a Review</h2>
+        <p class="text-[#5a4537] mt-1">
+            Reviewing <span class="font-semibold text-[#8b3a2f]">{{ reviewee.username }}</span>
+            for Trade #{{ trade.id }}
+        </p>
+    </div>
+
+    <form method="post" class="bg-[#e2d3ad] border border-[#d5c49b] rounded p-6 space-y-5">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="text-sm text-[#8b3a2f]">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="space-y-2">
+            <span class="font-heading font-semibold text-sm">Rating</span>
+            <div class="coin-picker" role="radiogroup" aria-label="Rating from 1 to 5 coins">
+                {% for i in "54321" %}
+                    <input type="radio" name="rating" id="rating-{{ i }}" value="{{ i }}" class="sr-only"
+                           {% if form.rating.value|stringformat:"s" == i %}checked{% endif %}
+                           {% if forloop.first %}required{% endif %}>
+                    <label for="rating-{{ i }}" title="{{ i }} out of 5">
+                        <span class="coin-on">
+                            {% include "app/includes/mudra_icon.html" with filled=True uid_prefix="pick" counter=i size_class="w-9 h-9" %}
+                        </span>
+                        <span class="coin-off">
+                            {% include "app/includes/mudra_icon.html" with filled=False uid_prefix="pick" counter=i size_class="w-9 h-9" %}
+                        </span>
+                    </label>
+                {% endfor %}
+            </div>
+            {% for error in form.rating.errors %}
+                <p class="text-sm text-[#8b3a2f]">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="space-y-1">
+            <label for="id_comment" class="font-heading font-semibold text-sm">Comment (optional)</label>
+            <textarea name="comment" id="id_comment" rows="4" class="form-input">{{ form.comment.value|default_if_none:'' }}</textarea>
+            {% for error in form.comment.errors %}
+                <p class="text-sm text-[#8b3a2f]">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn-primary">Submit Review</button>
+            <a href="{% url 'app:my_trades' %}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

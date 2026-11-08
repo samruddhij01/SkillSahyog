@@ -1,0 +1,39 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto text-center space-y-6 py-6">
+
+    <div>
+        <h1 class="font-heading font-semibold text-3xl sm:text-4xl">SkillSahyog</h1>
+        <p class="font-body text-lg text-[#5a4537] mt-2">
+            A skill-barter marketplace where people trade skills instead of money.
+        </p>
+    </div>
+
+    <!-- Tagline: 3 lines stacked in ONE grid cell, CSS fades them in turn -->
+    <div class="bg-[#F2E3C6] border border-[#C8963E] rounded p-6">
+        <div class="grid grid-cols-1 grid-rows-1 items-center min-h-[56px]">
+            <p class="col-start-1 row-start-1 font-heading font-semibold text-xl sm:text-2xl text-[#4A2C1A] tagline-loop-english">
+                Skills for skills, no bills.
+            </p>
+            <p class="col-start-1 row-start-1 font-marathi font-semibold text-xl sm:text-2xl text-[#B5542F] tagline-loop-marathi">
+                एकमेका साह्य करू, अवघे धरू सुपंथ
+            </p>
+            <p class="col-start-1 row-start-1 font-heading italic font-semibold text-lg sm:text-xl text-[#4A2C1A] tagline-loop-meaning">
+                Let’s Help Each Other, So We All Walk Forward
+            </p>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+        {% if user.is_authenticated %}
+            <a href="{% url 'app:skill_list' %}" class="btn-primary">Browse Skills</a>
+            <a href="{% url 'app:find_matches' %}" class="btn-secondary">Find Matches</a>
+        {% else %}
+            <a href="{% url 'app:login' %}" class="btn-primary">Login</a>
+            <a href="{% url 'app:signup' %}" class="btn-secondary">Signup</a>
+        {% endif %}
+    </div>
+
+</section>
+{% endblock %}

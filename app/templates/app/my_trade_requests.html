@@ -1,0 +1,65 @@
+{% extends "app/base.html" %}
+
+{% block content %}
+<div class="space-y-10 animate-fade-in">
+
+    <div>
+        <h2 class="font-heading font-semibold text-xl text-[#3b2b20] mb-4">Received Requests</h2>
+        <div class="space-y-3">
+            {% for req in received %}
+                <div class="card-clean flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="font-body text-sm text-[#3b2b20]">
+                        <span class="font-heading font-semibold">{{ req.from_user.username }}</span>
+                        offers <span class="text-[#8b3a2f]">{{ req.offer_skill.name }}</span>
+                        for your <span class="text-[#8b3a2f]">{{ req.want_skill.name }}</span>
+                        <span class="status-tag status-{{ req.status }} ml-2">{{ req.status }}</span>
+                    </div>
+                    {% if req.status == "pending" %}
+                        <div class="flex gap-2 shrink-0">
+                            <form method="post" action="{% url 'app:accept_trade_request' req.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-primary text-xs py-1 px-3">Accept</button>
+                            </form>
+                            <form method="post" action="{% url 'app:reject_trade_request' req.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-secondary text-xs py-1 px-3">Reject</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div class="card-clean text-center py-8">
+                    <p class="font-body text-sm text-[#5a4537]">No requests received yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <h2 class="font-heading font-semibold text-xl text-[#3b2b20] mb-4">Sent Requests</h2>
+        <div class="space-y-3">
+            {% for req in sent %}
+                <div class="card-clean flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="font-body text-sm text-[#3b2b20]">
+                        You offered <span class="text-[#8b3a2f]">{{ req.offer_skill.name }}</span>
+                        to <span class="font-heading font-semibold">{{ req.to_user.username }}</span>
+                        for their <span class="text-[#8b3a2f]">{{ req.want_skill.name }}</span>
+                        <span class="status-tag status-{{ req.status }} ml-2">{{ req.status }}</span>
+                    </div>
+                    {% if req.status == "pending" %}
+                        <form method="post" action="{% url 'app:cancel_trade_request' req.id %}" class="shrink-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-secondary text-xs py-1 px-3">Cancel</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div class="card-clean text-center py-8">
+                    <p class="font-body text-sm text-[#5a4537]">No requests sent yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
