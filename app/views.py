@@ -232,19 +232,23 @@ def find_circles_view(request):
 
     try:
         response = requests.post(
-            f"{settings.FLASK_URL}/find-cycles",
+        f"{settings.FLASK_URL}/find-cycles",
             json={"graph": graph},
-            timeout=60,
+            timeout=25,
         )
         response.raise_for_status()
         raw_cycles = response.json().get("cycles", [])
-    except (requests.RequestException, ValueError):
-        messages.error(
-            request,
-            "The circle matcher is not responding right now. Please try again in a minute.",
-        )
+    except ValueError:
+        messages.error(request, "The circle matcher sent an unexpected answer. Please try again in a minute.")
         return render(request, "app/circles.html", {"cycles": []})
-
+    except requests.RequestException:
+        tries = request.GET.get("try", "0")
+        attempt = int(tries) + 1 if tries.isdigit() else 1
+        if attempt <= 4:
+            messages.info(request, "The circle matcher is waking up. Free servers sleep when idle, so this can take a minute.")
+            return render(request, "app/circles.html", {"cycles": [], "waking": True, "next_try": attempt})
+        messages.error(request, "The circle matcher is not responding right now. Please try again in a minute.")
+        return render(request, "app/circles.html", {"cycles": []})
     raw_cycles = [c for c in raw_cycles if request.user.username in c]
     skill_lookup = {skill.id: skill.name for skill in Skill.objects.all()}
 
@@ -387,12 +391,6 @@ def start_or_accept_circle_view(request):
 
     if request.user.username not in usernames:
         return redirect("app:find_circles")
-
-    names = frozenset(usernames)
-    for t in request.user.trades.filter(status__in=["in_progress", "completed"]):
-        if frozenset(t.participants.values_list("username", flat=True)) == names:
-            messages.info(request, "This circle already became a trade.")
-            return redirect("app:my_trades")
 
     proposal = CircleTradeProposal.objects.filter(
         cycle_key=cycle_value, status="pending"

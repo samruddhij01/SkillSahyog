@@ -55,14 +55,28 @@
             </div>
         </div>
     {% empty %}
-        <div class="card-clean text-center space-y-3">
-            <p>No circle trades found yet.</p>
-            <p class="text-sm text-[#5a4537]">Add more offers and wants so the matcher can find a loop.</p>
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="{% url 'app:my_offers' %}" class="btn-secondary">My Offers</a>
-                <a href="{% url 'app:my_wants' %}" class="btn-secondary">My Wants</a>
+        {% if waking %}
+            <div class="card-clean text-center space-y-3">
+                <p>The circle matcher is waking up…</p>
+                <p class="text-sm text-[#5a4537]">
+                    Free servers sleep when idle. This page will try again by itself in a few seconds (attempt {{ next_try }} of 4).
+                </p>
             </div>
-        </div>
+            <script>
+                setTimeout(function () {
+                    window.location.href = "{% url 'app:find_circles' %}?try={{ next_try }}";
+                }, 12000);
+            </script>
+        {% else %}
+            <div class="card-clean text-center space-y-3">
+                <p>No circle trades found yet.</p>
+                <p class="text-sm text-[#5a4537]">Add more offers and wants so the matcher can find a loop.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="{% url 'app:my_offers' %}" class="btn-secondary">My Offers</a>
+                    <a href="{% url 'app:my_wants' %}" class="btn-secondary">My Wants</a>
+                </div>
+            </div>
+        {% endif %}
     {% endfor %}
 
 </div>
